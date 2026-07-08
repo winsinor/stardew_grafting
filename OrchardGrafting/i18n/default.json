@@ -1,0 +1,19 @@
+{
+  "item.shears.name": "Grafting Shears",
+  "item.shears.description": "Granny's pruning shears. Cut branches from stone fruit trees (cherry, apricot, peach) and prepare them for grafting.",
+  "item.goldenShears.name": "Golden Shears",
+  "item.goldenShears.description": "A legendary pair of shears. With these, any fruit branch can be grafted onto any fruit tree... even pomegranates on apples.",
+  "item.graftCutting.name": "Graft Cutting",
+  "item.graftCutting.description": "A freshly cut fruit branch. Graft it onto a prepared fruit tree before it dries out.",
+
+  "menu.title": "The tree's branches sway gently. What would you like to do?",
+  "menu.prune": "Prune a branch",
+  "menu.cancel": "Never mind",
+  "menu.whichBranch": "Which branch do you want to prune?",
+  "menu.branchOption": "{{fruit}} branch (x{{count}})",
+
+  "message.notStoneFruit": "These shears can only work stone fruit trees.",
+  "message.lastBranch": "You can't cut the tree's last branch.",
+  "message.nothingPrunable": "There's no branch these shears can cut right now.",
+  "message.pruned": "Pruned a {{fruit}} branch. It will regrow in 28 days."
+}

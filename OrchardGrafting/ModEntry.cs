@@ -1,4 +1,6 @@
 using HarmonyLib;
+using OrchardGrafting.Content;
+using OrchardGrafting.Grafting;
 using OrchardGrafting.Patches;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
@@ -23,6 +25,8 @@ public class ModEntry : Mod
         helper.Events.GameLoop.DayStarted += this.OnDayStarted;
         helper.Events.GameLoop.SaveLoaded += this.OnSaveLoaded;
         helper.Events.Content.AssetsInvalidated += this.OnAssetsInvalidated;
+        helper.Events.Content.AssetRequested += (_, e) => ContentEvents.OnAssetRequested(helper, e);
+        helper.Events.Input.ButtonPressed += (_, e) => GraftingHandler.OnButtonPressed(helper, e);
     }
 
     private void OnAssetsInvalidated(object? sender, AssetsInvalidatedEventArgs e)
