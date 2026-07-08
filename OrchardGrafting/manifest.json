@@ -1,0 +1,10 @@
+{
+  "Name": "Orchard Grafting",
+  "Author": "winsinor",
+  "Version": "0.1.0",
+  "Description": "Prune and graft fruit tree branches, Tree-of-40-Fruit style. Start with stonefruit-only Shears at Farming 4, unlock any-to-any Golden Shears at Farming 10 & Foraging 10.",
+  "UniqueID": "winsinor.OrchardGrafting",
+  "EntryDll": "OrchardGrafting.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": []
+}
