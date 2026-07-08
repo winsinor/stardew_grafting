@@ -1,3 +1,5 @@
+using HarmonyLib;
+using OrchardGrafting.Patches;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 
@@ -15,10 +17,21 @@ public class ModEntry : Mod
         StaticMonitor = this.Monitor;
         StaticHelper = helper;
 
+        var harmony = new Harmony(this.ModManifest.UniqueID);
+        FruitTreeDayUpdatePatch.Apply(harmony);
+
         helper.Events.GameLoop.DayStarted += this.OnDayStarted;
         helper.Events.GameLoop.SaveLoaded += this.OnSaveLoaded;
+        helper.Events.Content.AssetsInvalidated += this.OnAssetsInvalidated;
+    }
 
-        // Part 2 will register the Harmony fruit-growth patch here.
+    private void OnAssetsInvalidated(object? sender, AssetsInvalidatedEventArgs e)
+    {
+        foreach (IAssetName name in e.Names)
+        {
+            if (name.IsEquivalentTo("Data/FruitTrees"))
+                FruitTreeDayUpdatePatch.InvalidateCache();
+        }
     }
 
     private void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
